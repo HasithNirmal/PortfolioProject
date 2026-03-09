@@ -45,6 +45,12 @@ from  portfolio..CovidDeaths deat
 join portfolio..CovidVaccinations vac 
 on  deat.location=vac.location;
 
+select location, sum(cast(new_deaths as int)) as totaldeathcount
+from portfolio..CovidDeaths
+where continent is  null
+and location not in ('world','Europian union','International')
+group by location 
+order by totaldeathcount desc;
 
 
 
